@@ -80,3 +80,23 @@ cycle | visit_id | config_id | altslot_id | slot_id | slotdur | ra | dec | elat 
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 1 | 01176131001 | 01176131001_10101 | 01176131001_10101_01 | 01176131001_0001 | 1014 | 53.177215 | -27.701133 | -45.106710 | -54.368365 | 68.0714 | NIRCam | Imaging | GTO | 1 | 1 | 1 | 1 | 1
 1 | 01176131001 | 01176131001_10101 | 01176131001_10101_02 | 01176131001_0002 | 983 | 53.175446 | -27.701706 | -45.106720 | -54.370000 | 68.0714 | NIRCam | Imaging | GTO | 1 | 1 | 1 | 2 | 2
+
+For reference, here are the criteria used to generate the list of allocatable slots in `pure_slots.csv`:
+
+- Observing cycle > 0, which excludes commissioning programs
+- Prime visit does not already have a coordinated parallel
+- Prime visit observes a fixed target, not a moving (solar system) target
+- Prime [visit status](https://www.stsci.edu/jwst-program-info/visit-help/?program=2288#status) is not `SKIPPED`, `FAILED`, or `WITHDRAWN`
+- Prime visit does not specify the `NO PARALLEL ATTACHMENTS` special requirement ([detailed rules](https://jwst-docs.stsci.edu/jppom/special-requirements/general-special-requirements/parallel-and-no-parallel-special-requirement-rules#gsc.tab=0))
+- Prime visit uses one of the following templates (also listed [here](https://jwst-docs.stsci.edu/jppom/parallel-observations/pure-parallel-observations#gsc.tab=0)):
+  - MIRI Imaging
+  - MIRI Low Resolution Spectroscopy (LRS) [with FULL subarray]
+  - MIRI Medium Resolution Spectroscopy (MRS)
+  - NIRCam Coronagraphic Imaging (Coron) [only certain calibrations exposures]
+  - NIRCam Imaging
+  - NIRCam Wide Field Slitless Spectroscopy (WFSS)
+  - NIRISS Imaging
+  - NIRISS Wide Field Slitless Spectroscopy (WFSS)
+  - NIRSpec Fixed Slit Spectroscopy (FSS)
+  - NIRSpec IFU Specotroscopy
+  - NIRSpec MultiObject Spectroscopy (MOS)
