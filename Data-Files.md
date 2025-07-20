@@ -26,6 +26,19 @@ cycle pure_subset nslot nconfig nvisit hours
 Subset 1: WHERE (slot.inst != 'MIRI' AND visit.nconfig >= 4)
 ```
 
+The summary table has multiple rows for each observing cycle. Each row within a cycle summarizes a subset of all pure parallel exposure slots. Each subset is the result an `allocate_slots` call, except for the row with 0 for `pure_subset` which summarizes the properties of all slots that were not allocated.
+
+The summary table has the following columns:
+
+Column | Description
+--- | ---
+`cycle` | Observing cycle of the prime visits (e.g., 1, 2, 3, 4)
+`pure_subset` | Subset created by an `allocate_slots` call (e.g., 1, 2, 3) or unallocated slots (i.e., 0)
+`nslot` | total number of pure parallel exposure slots in the subset
+`nconfig` | total number of pure parallel configurations in the subset
+`nvisit` | total number of distinct prime visits in the subset
+`hours` | total number of exposure hours available in the subset
+
 ## Allocated Slots
 
 Information about allocated slots can be saved to a CSV file using the `save` method:
@@ -34,7 +47,7 @@ Information about allocated slots can be saved to a CSV file using the `save` me
 scenario.save('example.csv')
 ```
 
-The allocated slots output file contains the following columns:
+The allocated slots output file has the following columns:
 
 Column | Description
 --- | ---
