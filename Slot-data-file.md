@@ -1,1 +1,0 @@
-This `jwpure` tool includes a data file ([[pure_slots.csv|https://github.com/spacetelescope/jwst-pure-parallel/blob/main/src/jwpure/data/pure_slots.csv]]) with information about pure parallel slots from previous JWST observing cycles. 

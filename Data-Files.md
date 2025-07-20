@@ -1,0 +1,82 @@
+# Output Files
+
+After instantiating an observing scenario and allocating slots, two types of output files can be created. The summary table files reports overall statistics for allocated slots by cycle and constraint. The constraint used for each call to `allocate_slots` is listed after the summary table. The allocated slots file provides detailed information about each allocated pure parallel exposure slot.
+
+## Summary Table
+
+The summary table can be saved to a text file by specifying a path in the `summarize` method:
+
+```python
+scenario.summarize(path='example.txt')
+```
+
+The summary output file contains an ASCII representation of the summary table and the constraint used to allocate slots in each subset. The constraint for each subset is expressed as a SQL WHERE clause, not the original python expression provided to allocate_slots. Here is an example:
+
+```
+cycle pure_subset nslot nconfig nvisit hours
+----- ----------- ----- ------- ------ -----
+    1           0 19686    5196   1964  2175
+    1           1  4578    1407    223   820
+    2           0 15968    4218   1751  1837
+    2           1  2343     800     75   321
+    3           0 13655    3143   1508  2088
+    3           1  3170     803    117   445
+    4           0 22002    5257   2268  2871
+    4           1  4057    1395    208   926
+Subset 1: WHERE (slot.inst != 'MIRI' AND visit.nconfig >= 4)
+```
+
+## Allocated Slots
+
+Information about allocated slots can be saved to a CSV file using the `save` method:
+
+```python
+scenario.save('example.csv')
+```
+
+The allocated slots output file contains the following columns:
+
+Column | Description
+--- | ---
+`cycle` | Observing cycle of the prime visit hosting the pure parallel slot (e.g., 1, 2, 3, 4)
+`visit_id` | Prime visit ID, which has the form pppppooovvv where ppppp is program number, ooo is observation number, and vvv is visit number (e.g., 02288003001)
+`config_id` | Prime configuration ID, which has the form pppppooovvv_Tttcc where pppppooovvv is prime visit_id, T is `apt_target`, tt is `apt_tile`, and cc is `apt_config` (e.g., 02288003001_10106)
+`altslot_id` | Alternate pure parallel slot ID, which has the form pppppooovvv_Tttcc_ee where pppppooovvv_Tttcc is `config_id` and `ee` is exposure number (e.g., 02288003001_10106_02)
+`slot_id` | Pure parallel slot ID, which has the form pppppooovvv_PP where pppppooovvv is prime visit ID and PP is `apt_pointing` (e.g., 02288003001_0013)
+`slot_dur` | Pure parallel slot duration in seconds (e.g. 129)
+`ra` | Right ascension at the reference point in the prime (not the parallel) aperture in decimal degrees (e.g., 96.191444)
+`dec` | Declination at the reference point in the prime aperture in decimal degrees (e.g., -45.363717)
+`elat` | [BarycentricTrueEcliptic](https://docs.astropy.org/en/stable/api/astropy.coordinates.BarycentricTrueEcliptic.html) latitude at the reference point in the prime aperture in decimal degrees (e.g., -68.546159)
+`glat` | [Galactic](https://astro-docs.readthedocs.io/en/latest/api/astropy.coordinates.Galactic.html#astropy.coordinates.Galactic) latitude at the reference point in the prime aperture in degrees (e.g., -23.395656)
+`orient` | Observatory orientation angle (position angle of V3 axis) in degrees (e.g., 131.01), if specified by prime observer. Otherwise blank
+`inst` | Prime instrument (i.e., MIRI, NIRCam, NIRISS, NIRSpec)
+`mode` | Prime observing mode (i.e., Coron, FSS, IFU, Imaging, LRS, MOS, MRS, WFSS)
+`categ` | Prime program category (i.e., CAL, DD, ERS, GO, GTO, SURVEY)
+`apt_target` | Sequence number of a prime target in a [target group](https://jwst-docs.stsci.edu/jppom/targets/target-groups#gsc.tab=0) or 1 for a normal fixed target, assigned by APT not the observer (e.g., 1, 2, 3)
+`apt_tile` | Sequence number of tiles in a mosaic or 1 if the prime observation is not a mosaic, assigned by APT (e.g., 1, 2, 3)
+`apt_config` | Sequence number of instrument/exposure configurations within a prime visit, assigned by APT (e.g., 1, 2, 3)
+`apt_pointing` | Sequence number of pointings on the sky within a prime visit, determined by APT (e.g., 1, 2, 3)
+`pure_subset` |  Counter that increments with each call to `allocate_slots` (e.g., 1, 2, 3)
+`pure_visit` | Counter that increments for each distinct prime visits in a `pure_subset` (e.g., 1, 2, 3)
+`pure_config` | Counter that increments for each distinct `config_id` (e.g., 1, 2, 3)
+`pure_slot` | Counter that increments for each pure parallel exposure slot (row in the table) in a `config_id`
+
+# Input File
+
+Instantiating an observing scenario with `Scenario()` reads information about pure parallel slots from a data file that is distributed with the `jwpure` package. Use the following commands in your `jwpure` environment to print the path to the local copy of the input file:
+
+```python
+$ python
+>>> from jwpure.analyze import DEFAULT_SLOT_DATA_PATH
+>>> print(DEFAULT_SLOT_DATA_PATH)
+/.../jwst-pure-parallel/src/jwpure/data/pure_slots.csv
+```
+
+Alternatively, the input file can be downloaded directly from the `jwst-pure-parallel` [repository](https://github.com/spacetelescope/jwst-pure-parallel/blob/main/src/jwpure/data/pure_slots.csv).
+
+The input file has 19 columns that are the same as the first 19 columns in the allocated slots output file (`cycle` through `apt_pointing`), but for all allocatable slots, not just allocated slots. Here are the first three lines of the file in a table:
+
+cycle | visit_id | config_id | altslot_id | slot_id | slotdur | ra | dec | elat | glat | orient | inst | mode | categ | apt_target | apt_tile | apt_config | apt_pointing | apt_exposure
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | 01176131001 | 01176131001_10101 | 01176131001_10101_01 | 01176131001_0001 | 1014 | 53.177215 | -27.701133 | -45.106710 | -54.368365 | 68.0714 | NIRCam | Imaging | GTO | 1 | 1 | 1 | 1 | 1
+1 | 01176131001 | 01176131001_10101 | 01176131001_10101_02 | 01176131001_0002 | 983 | 53.175446 | -27.701706 | -45.106720 | -54.370000 | 68.0714 | NIRCam | Imaging | GTO | 1 | 1 | 1 | 2 | 2
