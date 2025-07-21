@@ -29,11 +29,13 @@ scenario.save('scenario_example_1.csv')     # save the scenario with all the det
 
 ```
 
-### Output : summary_example_1.txt
+### Output : 
+
+cycle pure_subset nslot nconfig nvisit hours
 ----- ----------- ----- ------- ------ -----
     1           0 22917    6304   2147  2890
-    1           1   915     201     26    62
-    1           2   432      98     24    42
+    1           1   915     201     26    62        pure_subset = 1   has 6 configurations 
+    1           2   432      98     24    42        pure_subset = 2.  has 4 configurations
     2           0 17192    4743   1790  2070
     2           1   699     171     12    48
     2           2   420     104     26    40
@@ -43,4 +45,5 @@ scenario.save('scenario_example_1.csv')     # save the scenario with all the det
     4           0 25743    6583   2465  3765
     4           1   204      41      6    18
     4           2   112      28      7    14
+
 [summary_example_1.txt](https://github.com/user-attachments/files/21354123/summary_example_1.txt)
