@@ -1,3 +1,3 @@
-These are examples
+These are a few examples on how to use the jwpure package to analyze a pure parallel observing scenarios
 
-# High z s
+# Example 1
