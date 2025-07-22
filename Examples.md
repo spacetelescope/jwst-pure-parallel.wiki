@@ -72,7 +72,7 @@ scenario.summarize('summary_example_2.txt')
 scenario.save('scenario_example_2.csv')
 ```
 
-### Output : 
+Output : 
 ```
 cycle pure_subset nslot nconfig nvisit hours
 ----- ----------- ----- ------- ------ -----
