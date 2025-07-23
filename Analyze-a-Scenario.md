@@ -54,7 +54,7 @@ Instantiate a scenario:
 scenario = Scenario()
 ```
 
-This reads pure parallel slot data from the input file distributed with the package and constructs a database in memory.
+This reads pure parallel slot data from the [input file](https://github.com/spacetelescope/jwst-pure-parallel/wiki/Data-Files#input-file) distributed with the package and constructs a database in memory.
 
 
 
