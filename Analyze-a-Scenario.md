@@ -74,8 +74,8 @@ The following syntax options are supported for specifying constraints using the 
 | `.isin([...])`  | Value is in list             | `Slot.inst.isin(['MIRI', 'NIRISS'])`     |
 | `.between(a,b)` | Value is between a and b     | `Slot.slotdur.between(300, 900)`         |
 | `~(...)`        | NOT logical condition        | `~(Slot.inst == 'MIRI')`                 |
-| `&`             | Logical AND                  | `(Slot.glat <= -30) & (Slot.glat >= 30)` |
-| `\|`            | Logical OR                  | `(Slot.inst == 'MIRI') \| (Slot.inst == 'NIRISS')` |
+| `&`             | Logical AND                  | `(config.nslot >= 3) & (Slot.slotdur >= 300)`|
+| `\|`            | Logical OR                  | `(Slot.glat <= -30) \|(Slot.glat >= 30)` |
 
 
 
