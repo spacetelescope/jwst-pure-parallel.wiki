@@ -60,6 +60,25 @@ This reads pure parallel slot data from the input file distributed with the pack
 
 # Specify a Constraint
 
+The following syntax options are supported for specifying constraints using the domain-specific language (DSL):
+
+
+| Python Operator | Description                  | Example                             |
+|-----------------|------------------------------|------------------------------------------|
+| `==`            | Equal to                     | `Slot.inst == 'MIRI'`                    |
+| `!=`            | Not equal to                 | `Slot.inst != 'MIRI'`                    |
+| `>`             | Greater than                 | `Slot.slotdur > 300`                     |
+| `>=`            | Greater than or equal to     | `Slot.slotdur >= 300`                    |
+| `<`             | Less than                    | `Slot.slotdur < 1000`                    |
+| `<=`            | Less than or equal to        | `Slot.slotdur <= 1000`                   |
+| `.isin([...])`  | Value is in list             | `Slot.inst.isin(['MIRI', 'NIRISS'])`     |
+| `.between(a,b)` | Value is between a and b     | `Slot.slotdur.between(300, 900)`         |
+| `~(...)`        | NOT logical condition        | `~(Slot.inst == 'MIRI')`                 |
+| `&`             | Logical AND                  | `(Slot.glat <= -30) & (Slot.glat >= 30)` |
+| `\|`            | Logical OR                  | `(Slot.inst == 'MIRI') \| (Slot.inst == 'NIRISS')` |
+
+
+
 # Allocate Slots
 
 # Examine Output
