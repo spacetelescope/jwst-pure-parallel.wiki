@@ -49,5 +49,38 @@ You should now be working within the ``jwpure environment``, and the software de
 
 ## Test the installation
 
+To test the installation, we provide a simple example that demonstrates basic functionality of the package.
 
+1. Copy the following code snippet into a new file named  ``test_jwpure.py``
 
+````python
+from jwpure.analyze import Scenario
+
+slot, config, visit = Scenario.constraint_parameters()
+scenario = Scenario()
+constraint = (
+        (slot.inst != 'NIRCam') &
+        (slot.slotdur.between(300, 900)) &
+        (config.nslot >= 5) &
+        (visit.nconfig >= 3)
+)
+scenario.allocate_slots(constraint)
+scenario.summarize()
+
+````
+
+2. In the terminal run the script with the command: `python test_jwpure.py`
+3. After a few seconds, a summary of the results should be displayed in the terminal:
+````
+cycle pure_subset nslot nconfig nvisit hours
+----- ----------- ----- ------- ------ -----
+    1           0 22397    6138   2087  2656
+    1           1    15       3      1     1
+    2           0 17176    4725   1767  1974
+    2           1    92      16      5    10
+    3           0 15349    3610   1560  2298
+    3           1   109      10      3    14
+    4           0 24639    6284   2383  3405
+    4           1    24       3      1     3
+
+````
