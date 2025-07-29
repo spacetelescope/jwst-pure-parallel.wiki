@@ -62,9 +62,10 @@ Column | Description
 `elat` | [BarycentricTrueEcliptic](https://docs.astropy.org/en/stable/api/astropy.coordinates.BarycentricTrueEcliptic.html) latitude at the reference point in the prime aperture in decimal degrees (e.g., -68.546159)
 `glat` | [Galactic](https://astro-docs.readthedocs.io/en/latest/api/astropy.coordinates.Galactic.html#astropy.coordinates.Galactic) latitude at the reference point in the prime aperture in degrees (e.g., -23.395656)
 `orient` | Observatory orientation angle (position angle of V3 axis) in degrees (e.g., 131.01), if specified by prime observer. Otherwise blank
+`categ` | Prime program category (i.e., CAL, DD, ERS, GO, GTO, SURVEY)
 `inst` | Prime instrument (i.e., MIRI, NIRCam, NIRISS, NIRSpec)
 `mode` | Prime observing mode (i.e., Coron, FSS, IFU, Imaging, LRS, MOS, MRS, WFSS)
-`categ` | Prime program category (i.e., CAL, DD, ERS, GO, GTO, SURVEY)
+`excess_mb` | [Data excess](https://jwst-docs.stsci.edu/jwst-general-support/jwst-data-volume-and-data-excess#JWSTDataVolumeandDataExcess-DataExcessDataexcess) in MB for the visit. Data excess must be below 5000 MB after attaching pure parallels.
 `apt_target` | Sequence number of a prime target in a [target group](https://jwst-docs.stsci.edu/jppom/targets/target-groups#gsc.tab=0) or 1 for a normal fixed target, assigned by APT not the observer (e.g., 1, 2, 3)
 `apt_tile` | Sequence number of tiles in a mosaic or 1 if the prime observation is not a mosaic, assigned by APT (e.g., 1, 2, 3)
 `apt_config` | Sequence number of instrument/exposure configurations within a prime visit, assigned by APT (e.g., 1, 2, 3)
@@ -89,10 +90,10 @@ Alternatively, the input file can be downloaded directly from the `jwst-pure-par
 
 The input file has 19 columns that are the same as the first 19 columns in the allocated slots output file (`cycle` through `apt_pointing`), but for all allocatable slots, not just allocated slots. Here are the first three lines of the file in a table:
 
-cycle | visit_id | config_id | altslot_id | slot_id | slotdur | ra | dec | elat | glat | orient | inst | mode | categ | apt_target | apt_tile | apt_config | apt_pointing | apt_exposure
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-1 | 01176131001 | 01176131001_10101 | 01176131001_10101_01 | 01176131001_0001 | 1014 | 53.177215 | -27.701133 | -45.106710 | -54.368365 | 68.0714 | NIRCam | Imaging | GTO | 1 | 1 | 1 | 1 | 1
-1 | 01176131001 | 01176131001_10101 | 01176131001_10101_02 | 01176131001_0002 | 983 | 53.175446 | -27.701706 | -45.106720 | -54.370000 | 68.0714 | NIRCam | Imaging | GTO | 1 | 1 | 1 | 2 | 2
+cycle | visit_id | config_id | altslot_id | slot_id | slotdur | ra | dec | elat | glat | orient | categ | inst | mode | excess_mb | apt_target | apt_tile | apt_config | apt_pointing | apt_exposure
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1 | 01176131001 | 01176131001_10101 | 01176131001_10101_01 | 01176131001_0001 | 1014 | 53.177215 | -27.701133 | -45.106710 | -54.368365 | 68.0714 | GTO | NIRCam | Imaging | -3195 | 1 | 1 | 1 | 1 | 1
+1 | 01176131001 | 01176131001_10101 | 01176131001_10101_02 | 01176131001_0002 | 983 | 53.175446 | -27.701706 | -45.106720 | -54.370000 | 68.0714 | GTO | NIRCam | Imaging | -3195 | 1 | 1 | 1 | 2 | 2
 
 For reference, here are the criteria used to generate the list of allocatable slots in `pure_slots.csv`:
 
@@ -101,6 +102,7 @@ For reference, here are the criteria used to generate the list of allocatable sl
 - Prime visit observes a fixed target, not a moving (solar system) target
 - Prime [visit status](https://www.stsci.edu/jwst-program-info/visit-help/?program=2288#status) is not `SKIPPED`, `FAILED`, or `WITHDRAWN`
 - Prime visit does not specify the `NO PARALLEL ATTACHMENTS` special requirement ([detailed rules](https://jwst-docs.stsci.edu/jppom/special-requirements/general-special-requirements/parallel-and-no-parallel-special-requirement-rules#gsc.tab=0))
+- Prime visit has [data excess](https://jwst-docs.stsci.edu/jwst-general-support/jwst-data-volume-and-data-excess#JWSTDataVolumeandDataExcess-DataExcessDataexcess) <= 5000 MB, since no pure parallel (however small) may be attached to such visits
 - Prime visit uses one of the following templates (also listed [here](https://jwst-docs.stsci.edu/jppom/parallel-observations/pure-parallel-observations#gsc.tab=0)):
   - MIRI Imaging
   - MIRI Low Resolution Spectroscopy (LRS) [with FULL subarray]
