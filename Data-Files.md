@@ -17,12 +17,14 @@ cycle pure_subset nslot nconfig nvisit hours
 ----- ----------- ----- ------- ------ -----
     1           0 19686    5196   1964  2175
     1           1  4578    1407    223   820
-    2           0 15968    4218   1751  1837
-    2           1  2343     800     75   321
-    3           0 13655    3143   1508  2088
-    3           1  3170     803    117   445
-    4           0 22002    5257   2268  2871
-    4           1  4057    1395    208   926
+    2           0 16019    4232   1759  1842
+    2           1  2307     764     72   320
+    3           0 13773    3176   1529  2122
+    3           1  3204     809    119   448
+    4           0 17952    4463   1817  3023
+    4           1  4024    1367    204   595
+    5           0 16466    3965   1814  2281
+    5           1  3534     962    144   708
 Subset 1: WHERE (slot.inst != 'MIRI' AND visit.nconfig >= 4)
 ```
 
@@ -32,7 +34,7 @@ The summary table has the following columns:
 
 Column | Description
 --- | ---
-`cycle` | Observing cycle of the prime visits (e.g., 1, 2, 3, 4)
+`cycle` | Observing cycle of the prime visits (e.g., 1, 2, 3, 4, 5)
 `pure_subset` | Subset created by an `allocate_slots` call (e.g., 1, 2, 3) or unallocated slots (i.e., 0)
 `nslot` | total number of pure parallel exposure slots in the subset
 `nconfig` | total number of pure parallel configurations in the subset
@@ -51,7 +53,7 @@ The allocated slots output file has the following columns:
 
 Column | Description
 --- | ---
-`cycle` | Observing cycle of the prime visit hosting the pure parallel slot (e.g., 1, 2, 3, 4)
+`cycle` | Observing cycle of the prime visit hosting the pure parallel slot (e.g., 1, 2, 3, 4, 5)
 `visit_id` | Prime visit ID, which has the form pppppooovvv where ppppp is program number, ooo is observation number, and vvv is visit number (e.g., 02288003001)
 `config_id` | Prime configuration ID, which has the form pppppooovvv_Tttcc where pppppooovvv is prime visit_id, T is `apt_target`, tt is `apt_tile`, and cc is `apt_config` (e.g., 02288003001_10106)
 `altslot_id` | Alternate pure parallel slot ID, which has the form pppppooovvv_Tttcc_ee where pppppooovvv_Tttcc is `config_id` and `ee` is exposure number (e.g., 02288003001_10106_02)

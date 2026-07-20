@@ -14,7 +14,7 @@ To verify that conda is correctly installed and available, run:
 ``
 conda --version
 ``
-You should see something like `conda 25.5.1` (or whatever version is installed)
+You should see something like `conda 26.5.3` (or whatever version is installed)
 
 ## Clone the Package Repository
 Next, clone the GitHub repository that contains the source code for the JWST Pure Parallel package:
@@ -74,13 +74,15 @@ scenario.summarize()
 ````
 cycle pure_subset nslot nconfig nvisit hours
 ----- ----------- ----- ------- ------ -----
-    1           0 22397    6138   2087  2656
+    1           0 24249    6600   2186  2993
     1           1    15       3      1     1
-    2           0 17176    4725   1767  1974
+    2           0 18234    4980   1826  2151
     2           1    92      16      5    10
-    3           0 15349    3610   1560  2298
+    3           0 16868    3975   1648  2557
     3           1   109      10      3    14
-    4           0 24639    6284   2383  3405
-    4           1    24       3      1     3
+    4           0 21796    5796   2018  3598
+    4           1   180      34     11    20
+    5           0 19936    4923   1957  2980
+    5           1    64       4      1    10
 
 ````
